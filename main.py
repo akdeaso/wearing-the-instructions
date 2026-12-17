@@ -22,6 +22,13 @@ def validate(text):
         problems.append("spacing is not clean single spaces")
     if not text.strip():
         problems.append("only whitespace")
+    # Brief anchors: the week of neglect and the plant's evidence must
+    # both survive any future edit of the line.
+    for anchor in ("Day 7", "without water", "sticky note", "handwriting"):
+        if anchor not in text:
+            problems.append(f"missing brief anchor: {anchor}")
+    if not text.endswith("all week."):
+        problems.append("punchline must land on the week-long turn")
     return problems
 
 
